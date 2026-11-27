@@ -731,6 +731,8 @@
     .field.is-invalid select { border-color: #b42318; box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.12); }
     .field-error { margin: 0; font-size: 0.82rem; color: #b42318; }
     .field-error[hidden] { display: none; }
+    .reg-form .field[hidden], .reg-form .form-row[hidden] { display: none; }
+    .field.is-invalid textarea { border-color: #b42318; box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.12); }
     .form-errors {
       padding: 0.85rem 1rem; border-radius: 14px;
       background: #fdecec; color: #7a1f1a;
@@ -1610,7 +1612,7 @@
         <div class="form-layout">
           <div class="form-aside reveal">
             <p class="eyebrow" data-i18n="reg.eyebrow">Online registration</p>
-            <h2 class="section-title" data-i18n="reg.title">Register or try 1 free week</h2>
+            <h2 class="section-title" data-i18n="reg.title">Register or try 1 free week for SKM and diploma course</h2>
             <div class="rule"></div>
             <p data-i18n="reg.p">Submit the form and WhatsApp opens to Chef Ang with your details. For the free trial week, Chef Ang will contact you to arrange class.</p>
           </div>
@@ -1623,6 +1625,7 @@
             <div class="intent-row">
               <label><input type="radio" name="intent" value="register" checked /> <span data-i18n="reg.reg">Online registration</span></label>
               <label><input type="radio" name="intent" value="trial" /> <span data-i18n="reg.trial">1-week free trial class</span></label>
+              <label><input type="radio" name="intent" value="certificate" /> <span data-i18n="reg.cert">Register for your certificate</span></label>
             </div>
             <div class="form-row">
               <div class="field">
@@ -1630,13 +1633,23 @@
                 <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="nameErr" data-i18n-placeholder="reg.ph.name" placeholder="Your full name" />
                 <p class="field-error" id="nameErr" hidden data-i18n="reg.err.name">Enter your name.</p>
               </div>
+              <div class="field" data-mode="certificate" hidden>
+                <label for="ic"><span data-i18n="reg.ic">IC number</span> <span class="req" aria-hidden="true">*</span><span class="sr-only" data-i18n="reg.required"> (required)</span></label>
+                <input id="ic" name="ic" type="text" autocomplete="off" required aria-required="true" aria-describedby="icErr" data-i18n-placeholder="reg.ph.ic" placeholder="e.g. 000000-12-0000" disabled />
+                <p class="field-error" id="icErr" hidden data-i18n="reg.err.ic">Enter your IC number.</p>
+              </div>
               <div class="field">
-                <label for="phone"><span data-i18n="reg.phone">WhatsApp number</span> <span class="req" aria-hidden="true">*</span><span class="sr-only" data-i18n="reg.required"> (required)</span></label>
+                <label for="phone"><span id="phoneLabel" data-i18n="reg.phone">WhatsApp number</span> <span class="req" aria-hidden="true">*</span><span class="sr-only" data-i18n="reg.required"> (required)</span></label>
                 <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-required="true" aria-describedby="phoneErr" data-i18n-placeholder="reg.ph.phone" placeholder="e.g. 017-xxx xxxx" />
                 <p class="field-error" id="phoneErr" hidden data-i18n="reg.err.phone">Enter a WhatsApp number.</p>
               </div>
             </div>
-            <div class="form-row">
+            <div class="field" data-mode="certificate" hidden>
+              <label for="address"><span data-i18n="reg.address">Address</span> <span class="req" aria-hidden="true">*</span><span class="sr-only" data-i18n="reg.required"> (required)</span></label>
+              <textarea id="address" name="address" autocomplete="street-address" required aria-required="true" aria-describedby="addressErr" data-i18n-placeholder="reg.ph.address" placeholder="Your full address" disabled></textarea>
+              <p class="field-error" id="addressErr" hidden data-i18n="reg.err.address">Enter your address.</p>
+            </div>
+            <div class="form-row" data-mode="course">
               <div class="field">
                 <label for="course"><span data-i18n="reg.course">Course interest</span> <span class="req" aria-hidden="true">*</span><span class="sr-only" data-i18n="reg.required"> (required)</span></label>
                 <select id="course" name="course" required aria-required="true" aria-describedby="courseErr">
@@ -1660,7 +1673,7 @@
                 <input id="intake" name="intake" type="text" data-i18n-placeholder="reg.ph.intake" placeholder="e.g. September 2026" />
               </div>
             </div>
-            <div class="field">
+            <div class="field" data-mode="course">
               <label for="message" data-i18n="reg.msg">Message (optional)</label>
               <textarea id="message" name="message" data-i18n-placeholder="reg.ph.msg" placeholder="Anything we should know?"></textarea>
             </div>
@@ -2085,7 +2098,16 @@
           "press.p1": "Pusat Pembangunan Kemahiran Sabah. Baking and cooking now. Facial beauty coming soon, not yet open.",
           "press.p2": "JPK = Jabatan Pembangunan Kemahiran (技能发展局). Warnborough College UK Centre Approval. Chef is a Halal Certificate Holder.",
           "reg.eyebrow": "Online registration",
-          "reg.title": "Register or try 1 free week",
+          "reg.title": "Register or try 1 free week for SKM and diploma course",
+          "reg.cert": "Register for your certificate",
+          "reg.ic": "IC number",
+          "reg.contact": "Contact number",
+          "reg.address": "Address",
+          "reg.ph.ic": "e.g. 000000-12-0000",
+          "reg.ph.address": "Your full address",
+          "reg.err.ic": "Enter your IC number.",
+          "reg.err.contact": "Enter a contact number.",
+          "reg.err.address": "Enter your address.",
           "reg.p": "Submit the form and WhatsApp opens to Chef Ang with your details. For the free trial week, Chef Ang will contact you to arrange class.",
           "reg.reg": "Online registration",
           "reg.trial": "1-week free trial class",
@@ -2439,7 +2461,16 @@
           "press.p1": "沙巴技能发展中心。目前做烘焙与烹饪。美容课程尚未开课。",
           "press.p2": "JPK = 技能发展局（Jabatan Pembangunan Kemahiran）。英国 Warnborough College 中心批准。主厨为 Halal Certificate Holder。",
           "reg.eyebrow": "网上报名",
-          "reg.title": "报名，或免费试课一周",
+          "reg.title": "SKM 与文凭课程：报名，或免费试课一周",
+          "reg.cert": "证书报名",
+          "reg.ic": "身份证号码",
+          "reg.contact": "联络号码",
+          "reg.address": "地址",
+          "reg.ph.ic": "例如 000000-12-0000",
+          "reg.ph.address": "您的完整地址",
+          "reg.err.ic": "请填写身份证号码。",
+          "reg.err.contact": "请填写联络号码。",
+          "reg.err.address": "请填写地址。",
           "reg.p": "提交后会打开 WhatsApp 把资料发给 Chef Ang。若选免费试课，Chef Ang 会再联络你安排一周试课。",
           "reg.reg": "网上报名",
           "reg.trial": "一周免费试课",
@@ -2651,7 +2682,16 @@
           "faq.a9": "Isi borang. WhatsApp akan dibuka kepada Chef Ang. Atau tekan WhatsApp.",
           "final.title": "Sedia mulakan perjalanan kulinari anda?",
           "final.lead": "Tempah percubaan percuma seminggu dan cari program yang sesuai.",
-          "reg.title": "Daftar atau cuba 1 minggu percuma",
+          "reg.title": "Daftar atau cuba 1 minggu percuma untuk kursus SKM dan diploma",
+          "reg.cert": "Daftar untuk sijil anda",
+          "reg.ic": "Nombor kad pengenalan",
+          "reg.contact": "Nombor telefon",
+          "reg.address": "Alamat",
+          "reg.ph.ic": "cth. 000000-12-0000",
+          "reg.ph.address": "Alamat penuh anda",
+          "reg.err.ic": "Masukkan nombor kad pengenalan.",
+          "reg.err.contact": "Masukkan nombor telefon.",
+          "reg.err.address": "Masukkan alamat anda.",
           "reg.p": "Hantar borang dan WhatsApp dibuka kepada Chef Ang. Untuk percubaan, Chef Ang akan hubungi anda.",
           "reg.submit": "Daftar Sekarang",
           "reg.ok": "WhatsApp sedang dibuka. Jika tidak, tekan butang WhatsApp.",
@@ -2758,6 +2798,41 @@
         if (input) input.setAttribute("aria-invalid", on ? "true" : "false");
         if (err) err.hidden = !on;
       }
+      function currentIntent() {
+        var el = document.querySelector("input[name='intent']:checked");
+        return el ? el.value : "register";
+      }
+      function requiredFields() {
+        return currentIntent() === "certificate"
+          ? ["name", "ic", "phone", "address"]
+          : ["name", "phone", "course"];
+      }
+      function errKey(id) {
+        return id === "phone" && currentIntent() === "certificate" ? "reg.err.contact" : "reg.err." + id;
+      }
+      function updateFormMode() {
+        var isCert = currentIntent() === "certificate";
+        document.querySelectorAll("#regForm [data-mode]").forEach(function (el) {
+          var show = (el.getAttribute("data-mode") === "certificate") === isCert;
+          el.hidden = !show;
+          el.querySelectorAll("input, select, textarea").forEach(function (input) { input.disabled = !show; });
+        });
+        var pack = packLang();
+        [["phoneLabel", isCert ? "reg.contact" : "reg.phone"], ["phoneErr", isCert ? "reg.err.contact" : "reg.err.phone"]].forEach(function (pair) {
+          var el = document.getElementById(pair[0]);
+          el.setAttribute("data-i18n", pair[1]);
+          el.textContent = pack[pair[1]] || I18N.en[pair[1]];
+        });
+        ["name", "ic", "phone", "address", "course"].forEach(function (id) { setFieldError(id, false); });
+        document.getElementById("formErrors").hidden = true;
+        document.getElementById("formErrorList").innerHTML = "";
+        document.getElementById("formSuccess").hidden = true;
+      }
+      document.querySelectorAll("input[name='intent']").forEach(function (radio) {
+        radio.addEventListener("change", updateFormMode);
+      });
+      updateFormMode();
+
       /* Registration → WhatsApp */
       document.getElementById("regForm").addEventListener("submit", function (e) {
         e.preventDefault();
@@ -2769,16 +2844,14 @@
         var course = courseEl.value;
         var intake = document.getElementById("intake").value.trim();
         var message = document.getElementById("message").value.trim();
-        var intentEl = document.querySelector("input[name='intent']:checked");
-        var intent = intentEl ? intentEl.value : "register";
+        var intent = currentIntent();
         var pack = packLang();
         var missing = [];
-        setFieldError("name", !name);
-        setFieldError("phone", !phone);
-        setFieldError("course", !course);
-        if (!name) missing.push({ id: "name", msg: pack["reg.err.name"] });
-        if (!phone) missing.push({ id: "phone", msg: pack["reg.err.phone"] });
-        if (!course) missing.push({ id: "course", msg: pack["reg.err.course"] });
+        requiredFields().forEach(function (id) {
+          var empty = !document.getElementById(id).value.trim();
+          setFieldError(id, empty);
+          if (empty) missing.push({ id: id, msg: pack[errKey(id)] || I18N.en[errKey(id)] });
+        });
         var box = document.getElementById("formErrors");
         var list = document.getElementById("formErrorList");
         if (missing.length) {
@@ -2798,7 +2871,17 @@
         box.hidden = true;
         list.innerHTML = "";
         var lines;
-        if (intent === "trial") {
+        if (intent === "certificate") {
+          lines = [
+            "Hi Chef Ang, I'd like to register for my certificate at PPKS.",
+            "我想办理证书报名。",
+            "",
+            "Name / 姓名: " + name,
+            "IC number / 身份证号码: " + document.getElementById("ic").value.trim(),
+            "Contact number / 联络号码: " + phone,
+            "Address / 地址: " + document.getElementById("address").value.trim()
+          ];
+        } else if (intent === "trial") {
           lines = [
             "Hi Chef Ang, I want to book the 1-week FREE trial class at PPKS.",
             "请安排一周免费试课。",
@@ -2829,17 +2912,15 @@
       document.querySelectorAll("[data-intent='trial']").forEach(function (el) {
         el.addEventListener("click", function () {
           var trial = document.querySelector("input[name='intent'][value='trial']");
-          if (trial) trial.checked = true;
+          if (trial) { trial.checked = true; updateFormMode(); }
         });
       });
 
       function refreshFormErrors() {
         var pack = packLang();
-        var checks = [
-          { id: "name", ok: document.getElementById("name").value.trim(), msg: pack["reg.err.name"] },
-          { id: "phone", ok: document.getElementById("phone").value.trim(), msg: pack["reg.err.phone"] },
-          { id: "course", ok: document.getElementById("course").value, msg: pack["reg.err.course"] }
-        ];
+        var checks = requiredFields().map(function (id) {
+          return { id: id, ok: document.getElementById(id).value.trim(), msg: pack[errKey(id)] || I18N.en[errKey(id)] };
+        });
         var box = document.getElementById("formErrors");
         var list = document.getElementById("formErrorList");
         var missing = [];
@@ -2865,7 +2946,7 @@
           }
         }
       }
-      ["name", "phone", "course"].forEach(function (id) {
+      ["name", "phone", "course", "ic", "address"].forEach(function (id) {
         var el = document.getElementById(id);
         if (!el) return;
         el.addEventListener("input", refreshFormErrors);
