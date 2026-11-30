@@ -16,4 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://ppks-landing.vercel.app/sitemap.xml
+Sitemap: https://www.ppks.com.my/sitemap.xml
