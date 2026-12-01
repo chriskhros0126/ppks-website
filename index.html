@@ -693,6 +693,7 @@
               <label><input type="radio" name="intent" value="register" checked /> <span data-i18n="reg.reg">Online registration</span></label>
               <label><input type="radio" name="intent" value="trial" /> <span data-i18n="reg.trial">1-week free trial class</span></label>
               <label><input type="radio" name="intent" value="certificate" /> <span data-i18n="reg.cert">Register for your certificate</span></label>
+              <label><input type="radio" name="intent" value="hobby" /> <span data-i18n="reg.hobby">Hobby class</span></label>
             </div>
             <div class="form-row">
               <div class="field">
@@ -717,7 +718,7 @@
               <p class="field-error" id="addressErr" hidden data-i18n="reg.err.address">Enter your address.</p>
             </div>
             <div class="form-row" data-mode="course">
-              <div class="field">
+              <div class="field" data-mode="course-select">
                 <label for="course"><span data-i18n="reg.course">Course interest</span> <span class="req" aria-hidden="true">*</span><span class="sr-only" data-i18n="reg.required"> (required)</span></label>
                 <select id="course" name="course" required aria-required="true" aria-describedby="courseErr">
                   <option value="" data-i18n="reg.select">Select a course</option>

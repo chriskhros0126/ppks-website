@@ -306,6 +306,7 @@
           "reg.eyebrow": "Online registration",
           "reg.title": "Register or try 1 free week for SKM and diploma course",
           "reg.cert": "Register for your certificate",
+          "reg.hobby": "Hobby class",
           "reg.ic": "IC number",
           "reg.contact": "Contact number",
           "reg.address": "Address",
@@ -669,6 +670,7 @@
           "reg.eyebrow": "网上报名",
           "reg.title": "SKM 与文凭课程：报名，或免费试课一周",
           "reg.cert": "证书报名",
+          "reg.hobby": "兴趣班",
           "reg.ic": "身份证号码",
           "reg.contact": "联络号码",
           "reg.address": "地址",
@@ -890,6 +892,7 @@
           "final.lead": "Tempah percubaan percuma seminggu dan cari program yang sesuai.",
           "reg.title": "Daftar atau cuba 1 minggu percuma untuk kursus SKM dan diploma",
           "reg.cert": "Daftar untuk sijil anda",
+          "reg.hobby": "Kelas hobi",
           "reg.ic": "Nombor kad pengenalan",
           "reg.contact": "Nombor telefon",
           "reg.address": "Alamat",
@@ -1009,17 +1012,22 @@
         return el ? el.value : "register";
       }
       function requiredFields() {
-        return currentIntent() === "certificate"
-          ? ["name", "ic", "phone", "address"]
-          : ["name", "phone", "course"];
+        if (currentIntent() === "certificate") return ["name", "ic", "phone", "address"];
+        if (currentIntent() === "hobby") return ["name", "phone"];
+        return ["name", "phone", "course"];
       }
       function errKey(id) {
         return id === "phone" && currentIntent() === "certificate" ? "reg.err.contact" : "reg.err." + id;
       }
       function updateFormMode() {
-        var isCert = currentIntent() === "certificate";
+        var intent = currentIntent();
+        var isCert = intent === "certificate";
+        /* Parents come before children in this list, so the nested course dropdown gets the final say. */
         document.querySelectorAll("#regForm [data-mode]").forEach(function (el) {
-          var show = (el.getAttribute("data-mode") === "certificate") === isCert;
+          var mode = el.getAttribute("data-mode");
+          var show = mode === "certificate" ? isCert
+            : mode === "course-select" ? !isCert && intent !== "hobby"
+            : !isCert;
           el.hidden = !show;
           el.querySelectorAll("input, select, textarea").forEach(function (input) { input.disabled = !show; });
         });
@@ -1086,6 +1094,17 @@
             "IC number / 身份证号码: " + document.getElementById("ic").value.trim(),
             "Contact number / 联络号码: " + phone,
             "Address / 地址: " + document.getElementById("address").value.trim()
+          ];
+        } else if (intent === "hobby") {
+          lines = [
+            "Hi Chef Ang, I'd like to join a hobby class at PPKS.",
+            "我想报名兴趣班。",
+            "",
+            "Name / 姓名: " + name,
+            "WhatsApp: " + phone,
+            "Course interest / 课程: Hobby Class / 兴趣班",
+            "Preferred start / 入学: " + (intake || "Not specified"),
+            "Message / 留言: " + (message || "-")
           ];
         } else if (intent === "trial") {
           lines = [
