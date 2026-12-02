@@ -19,12 +19,8 @@
       setWa(document.getElementById("floatWa"), WA_ANG, DEFAULT_MSG);
       setWa(document.getElementById("footerWaAng"), WA_ANG, DEFAULT_MSG);
 
-      document.querySelectorAll("[data-prefill-course]").forEach(function (a) {
-        a.addEventListener("click", function () {
-          var val = a.getAttribute("data-prefill-course");
-          var sel = document.getElementById("course");
-          if (val && sel) sel.value = val;
-        });
+      document.querySelectorAll("[data-enquiry]").forEach(function (a) {
+        setWa(a, WA_ANG, "Hi Chef Ang, I'd like to ask about the " + a.getAttribute("data-enquiry") + " at PPKS.");
       });
 
       document.getElementById("year").textContent = String(new Date().getFullYear());
@@ -52,11 +48,10 @@
           "hero.brand": "Baking & Cooking Academy · Est. 1999",
           "hero.badge": "PPKS Baking & Cooking Academy",
           "hero.h1": "Turn your passion for baking & cooking into a career",
-          "hero.sub": "Professional culinary and baking training in Penampang, Sabah. 2-year pathway, 9 certificates, hotel practical, and allowance of RM1,500 / month or above. No SPM required.",
+          "hero.sub": "Professional culinary and baking training in Penampang, Sabah. 2-year pathway, 9 certificates and hotel practical. No SPM required.",
           "pill.years": "2-Year Programme",
           "pill.certs": "9 Certificates",
           "pill.practical": "Practical Training",
-          "pill.allow": "Allowance RM1,500+/month",
           "pill.spm": "No SPM Required",
           "nav.why": "Why PPKS",
           "nav.life": "Student Life",
@@ -98,7 +93,7 @@
           "why.chefs": "Experienced instructors",
           "why.chefsp": "Chef is a Halal Certificate Holder.",
           "why.hotels": "Workplace practical",
-          "why.hotelsp": "Partner hotels. Practical allowance RM1,500 / month or above.",
+          "why.hotelsp": "Partner hotels for practical training.",
           "why.pay": "Tuition installment",
           "why.payp": "Interest-free instalment plans are available.",
           "why.sch": "Financial aid application help",
@@ -170,8 +165,6 @@
           "faq.a3": "9 per course: SKM Levels 1–3, centre professional diplomas, a diploma, an advanced diploma, and a hotel practical certificate.",
           "faq.q4": "Is practical training provided?",
           "faq.a4": "Yes — placements are not limited to Sabah; other places are possible too.",
-          "faq.q5": "How much is the allowance?",
-          "faq.a5": "RM1,500 per month or above.",
           "faq.q6": "Can I pay by instalment?",
           "faq.a6": "Interest-free instalment plans are available.",
           "faq.q7": "Can I apply for financial aid?",
@@ -187,12 +180,6 @@
           "final.title": "Ready to start your culinary journey?",
           "final.lead": "Book your free 1-week trial and find which programme fits you.",
           "reg.ok": "WhatsApp is opening with your details. If it does not open, tap the WhatsApp button.",
-          "reg.opt.cul": "Culinary Arts",
-          "reg.opt.pat": "Patisserie",
-          "reg.opt.hob": "Hobby Class",
-          "reg.opt.kid": "Children Class",
-          "reg.opt.fam": "Parent & Child Class",
-          "reg.opt.priv": "Private Class",
           "trust.est": "<strong>Est. 1999</strong>",
           "trust.jpk": "JPK · 技能发展局",
           "trust.uk": "Warnborough College UK",
@@ -205,9 +192,6 @@
           "courses.a.kicker": "Flagship",
           "courses.a.h": "2-Year Chef Course",
           "courses.a.meta": "1 year at the training centre + 1 year practical at a 5-star hotel",
-          "courses.a.allowLabel": "Practical allowance",
-          "courses.a.allow": "RM1,500 / month or above",
-          "courses.a.allowNote": "At 5-star partner hotels.",
           "courses.tuition": "Tuition: ask Chef Ang",
           "courses.a.l1": "9 certificates on completion.",
           "courses.a.l2": "UK Diploma and Advanced Diploma in Patisserie and Culinary Art available",
@@ -298,15 +282,19 @@
           "hotels.eyebrow": "Hotel practical",
           "hotels.title": "Workplace practical training",
           "hotels.quote": "We normally take practical students as permanent employees after their practical training with us.",
-          "hotels.lead": "Practical allowance is RM1,500 per month or above.",
           "hotels.mou": "Partnership / MOU",
           "press.est": "Established 30 March 1999",
           "press.p1": "Pusat Pembangunan Kemahiran Sabah. Baking and cooking now. Facial beauty coming soon, not yet open.",
           "press.p2": "JPK = Jabatan Pembangunan Kemahiran (技能发展局). Warnborough College UK Centre Approval. Chef is a Halal Certificate Holder.",
-          "reg.eyebrow": "Online registration",
-          "reg.title": "Register or try 1 free week for SKM and diploma course",
-          "reg.cert": "Register for your certificate",
-          "reg.hobby": "Hobby class",
+          "reg.title": "Online registration",
+          "reg.o.trial": "1-week free trial class",
+          "reg.o.hobby": "1-day hobby class",
+          "reg.o.skm2": "12 months SKM Level 2 course",
+          "reg.o.skm3": "24 months SKM Level 3 course",
+          "reg.o.dip": "12 months Diploma (UK) course",
+          "reg.o.adv": "24 months Advanced Diploma (UK) course",
+          "reg.o.cert": "Register for your certificate",
+          "aria.regChoice": "Choose what you want to register for",
           "reg.ic": "IC number",
           "reg.contact": "Contact number",
           "reg.address": "Address",
@@ -315,13 +303,8 @@
           "reg.err.ic": "Enter your IC number.",
           "reg.err.contact": "Enter a contact number.",
           "reg.err.address": "Enter your address.",
-          "reg.p": "Submit the form and WhatsApp opens to Chef Ang with your details. For the free trial week, Chef Ang will contact you to arrange class.",
-          "reg.reg": "Online registration",
-          "reg.trial": "1-week free trial class",
           "reg.name": "Name",
           "reg.phone": "WhatsApp number",
-          "reg.course": "Course interest",
-          "reg.select": "Select a course",
           "reg.intake": "Preferred start",
           "reg.msg": "Message (optional)",
           "reg.submit": "Send via WhatsApp",
@@ -329,12 +312,6 @@
           "reg.errTitle": "Please fix the following:",
           "reg.err.name": "Enter your name.",
           "reg.err.phone": "Enter a WhatsApp number.",
-          "reg.err.course": "Select a course.",
-          "reg.opt.a": "2-Year Chef Course / 两年厨师课程",
-          "reg.opt.b": "1-Year SKM Course",
-          "reg.opt.c": "Bakery Business Course / 烘焙创业课",
-          "reg.opt.d": "Facial / 美容课程",
-          "reg.opt.e": "Not sure yet",
           "reg.ph.name": "Your full name",
           "reg.ph.phone": "e.g. 017-xxx xxxx",
           "reg.ph.intake": "e.g. September 2026",
@@ -352,7 +329,7 @@
           "chat.sub": "Ask about courses, fees, and placements",
           "chat.send": "Send",
           "chat.ph": "Ask a question…",
-          "chat.hello": "Hi. I can help with the 2-year course (9 certificates), SKM fees, hotel practical (RM1,500/month or above), 1-week free trial, and registration.",
+          "chat.hello": "Hi. I can help with the 2-year course (9 certificates), SKM fees, hotel practical, 1-week free trial, and registration.",
           "chat.human": "Ready to talk to a human?",
           "chat.wa": "WhatsApp Chef Ang",
           "chat.thinking": "Thinking…",
@@ -361,9 +338,9 @@
           "chat.q2": "2-year course",
           "chat.q3": "Location & register",
           "chat.q1q": "What is the SKM course fee and promo price?",
-          "chat.q2q": "Tell me about the 2-year course, 9 certificates, and practical allowance.",
+          "chat.q2q": "Tell me about the 2-year course and 9 certificates.",
           "chat.q3q": "Where is PPKS located and how do I register or try one free week?",
-          "meta.desc": "PPKS Baking & Cooking Academy, Kota Kinabalu. 2-year chef course, 9 certificates. Practical allowance RM1,500/month or above. WhatsApp Chef Ang 017-864 0709.",
+          "meta.desc": "PPKS Baking & Cooking Academy, Kota Kinabalu. 2-year chef course, 9 certificates. WhatsApp Chef Ang 017-864 0709.",
           "aria.skip": "Skip to content",
           "aria.home": "PPKS Baking & Cooking Academy home",
           "aria.nav": "Primary",
@@ -413,11 +390,10 @@
           "hero.brand": "烘焙与烹饪学院 · 创办于 1999",
           "hero.h1": "把烘焙与烹饪的热情变成事业",
           "hero.badge": "PPKS 烘焙烹饪学院",
-          "hero.sub": "沙巴兵南邦专业烹饪与烘焙培训。两年路径、9 张证书、酒店实习，津贴每月 RM1,500 或以上。无需 SPM。",
+          "hero.sub": "沙巴兵南邦专业烹饪与烘焙培训。两年路径、9 张证书和酒店实习。无需 SPM。",
           "pill.years": "两年课程",
           "pill.certs": "9 张证书",
           "pill.practical": "酒店实习",
-          "pill.allow": "津贴每月 RM1,500 或以上",
           "pill.spm": "无需 SPM",
           "nav.why": "为何选 PPKS",
           "nav.life": "校园生活",
@@ -459,7 +435,7 @@
           "why.chefs": "资深导师",
           "why.chefsp": "主厨为 Halal Certificate Holder。",
           "why.hotels": "职场实习",
-          "why.hotelsp": "合作酒店实习。津贴每月 RM1,500 或以上。",
+          "why.hotelsp": "合作酒店实习。",
           "why.pay": "学费可分期付款（无利息）",
           "why.payp": "可分期付款，无利息。条款请问 Chef Ang。",
           "why.sch": "可协助申请助学金（合格者）",
@@ -532,8 +508,6 @@
           "faq.a3": "一个课程 9 张：SKM Level 1、2、3、学院专业文凭 Level 1、2、3、文凭、高级文凭与酒店实习文凭。",
           "faq.q4": "有实习吗？",
           "faq.a4": "有。不一定要在沙巴，其他地区也可以。",
-          "faq.q5": "津贴多少？",
-          "faq.a5": "每月 RM1,500 或以上。",
           "faq.q6": "可以分期吗？",
           "faq.a6": "可以，分期付款无利息。",
           "faq.q7": "可以申请助学金吗？",
@@ -549,14 +523,8 @@
           "final.title": "准备开始你的厨师之路？",
           "final.lead": "先预约一周免费试课，再决定适合哪一门。",
           "reg.ok": "正在打开 WhatsApp。如果没开，请点 WhatsApp 按钮。",
-          "reg.opt.cul": "烹饪",
-          "reg.opt.pat": "糕点",
-          "reg.opt.hob": "兴趣班",
-          "reg.opt.kid": "儿童班",
-          "reg.opt.fam": "亲子班",
-          "reg.opt.priv": "私教",
           "gal.title": "PPKS 日常",
-          "hero.sub": "沙巴兵南邦专业烹饪与烘焙培训。两年路径、9 张证书、酒店实习，津贴每月 RM1,500 或以上。无需 SPM。",
+          "hero.sub": "沙巴兵南邦专业烹饪与烘焙培训。两年路径、9 张证书和酒店实习。无需 SPM。",
           "trust.est": "<strong>创办于 1999</strong>",
           "trust.jpk": "JPK · 技能发展局",
           "trust.uk": "英国 Warnborough College",
@@ -569,9 +537,6 @@
           "courses.a.kicker": "主力课程",
           "courses.a.h": "两年厨师课程",
           "courses.a.meta": "培训中心上课 1 年 + 五星级酒店实习 1 年",
-          "courses.a.allowLabel": "实习津贴",
-          "courses.a.allow": "每月 RM1,500 或以上",
-          "courses.a.allowNote": "五星级合作酒店。",
           "courses.tuition": "学费请询问 Chef Ang",
           "courses.a.l1": "毕业可获 9 张证书。",
           "courses.a.l2": "可报英国糕点与烹饪 Diploma / Advanced Diploma",
@@ -662,15 +627,19 @@
           "hotels.eyebrow": "酒店实习",
           "hotels.title": "职场实习培训",
           "hotels.quote": "实习结束后，我们通常会把实习生转为正式员工。",
-          "hotels.lead": "实习津贴每月 RM1,500 或以上。",
           "hotels.mou": "合作备忘录",
           "press.est": "创办于 1999 年 3 月 30 日",
           "press.p1": "沙巴技能发展中心。目前做烘焙与烹饪。美容课程尚未开课。",
           "press.p2": "JPK = 技能发展局（Jabatan Pembangunan Kemahiran）。英国 Warnborough College 中心批准。主厨为 Halal Certificate Holder。",
-          "reg.eyebrow": "网上报名",
-          "reg.title": "SKM 与文凭课程：报名，或免费试课一周",
-          "reg.cert": "证书报名",
-          "reg.hobby": "兴趣班",
+          "reg.title": "网上报名",
+          "reg.o.trial": "一周免费试课",
+          "reg.o.hobby": "一天兴趣班",
+          "reg.o.skm2": "12 个月 SKM Level 2 课程",
+          "reg.o.skm3": "24 个月 SKM Level 3 课程",
+          "reg.o.dip": "12 个月文凭（UK）课程",
+          "reg.o.adv": "24 个月高级文凭（UK）课程",
+          "reg.o.cert": "证书登记",
+          "aria.regChoice": "请选择要报名的项目",
           "reg.ic": "身份证号码",
           "reg.contact": "联络号码",
           "reg.address": "地址",
@@ -679,13 +648,8 @@
           "reg.err.ic": "请填写身份证号码。",
           "reg.err.contact": "请填写联络号码。",
           "reg.err.address": "请填写地址。",
-          "reg.p": "提交后会打开 WhatsApp 把资料发给 Chef Ang。若选免费试课，Chef Ang 会再联络你安排一周试课。",
-          "reg.reg": "网上报名",
-          "reg.trial": "一周免费试课",
           "reg.name": "姓名",
           "reg.phone": "WhatsApp 号码",
-          "reg.course": "意向课程",
-          "reg.select": "请选择课程",
           "reg.intake": "希望开学时间",
           "reg.msg": "留言（选填）",
           "reg.submit": "经 WhatsApp 送出",
@@ -693,12 +657,6 @@
           "reg.errTitle": "请先补上这些资料：",
           "reg.err.name": "请填写姓名。",
           "reg.err.phone": "请填写 WhatsApp 号码。",
-          "reg.err.course": "请选择课程。",
-          "reg.opt.a": "两年厨师课程 / 2-Year Chef Course",
-          "reg.opt.b": "一年 SKM 课程",
-          "reg.opt.c": "烘焙创业课 / Bakery Business Course",
-          "reg.opt.d": "美容课程 / Facial",
-          "reg.opt.e": "还不确定",
           "reg.ph.name": "你的姓名",
           "reg.ph.phone": "例如 017-xxx xxxx",
           "reg.ph.intake": "例如 2026 年 9 月",
@@ -716,7 +674,7 @@
           "chat.sub": "询问课程、学费与酒店实习",
           "chat.send": "发送",
           "chat.ph": "输入问题…",
-          "chat.hello": "你好。可以问两年九证课程、SKM 学费、酒店实习（每月 RM1,500 或以上）、一周免费试课和报名。",
+          "chat.hello": "你好。可以问两年九证课程、SKM 学费、酒店实习、一周免费试课和报名。",
           "chat.human": "要找真人咨询吗？",
           "chat.wa": "WhatsApp Chef Ang",
           "chat.thinking": "思考中…",
@@ -725,9 +683,9 @@
           "chat.q2": "两年课程",
           "chat.q3": "地址与报名",
           "chat.q1q": "SKM 学费和优惠价是多少？",
-          "chat.q2q": "两年课程、9 张证书和实习津贴怎么算？",
+          "chat.q2q": "请介绍两年课程和 9 张证书。",
           "chat.q3q": "PPKS 在哪里？怎么报名或申请一周免费试课？",
-          "meta.desc": "PPKS 烘焙烹饪学院，亚庇。两年厨师课程，9 张证书。实习津贴每月 RM1,500 或以上。WhatsApp Chef Ang 017-864 0709。",
+          "meta.desc": "PPKS 烘焙烹饪学院，亚庇。两年厨师课程，9 张证书。WhatsApp Chef Ang 017-864 0709。",
           "aria.skip": "跳到正文",
           "aria.home": "PPKS 烘焙烹饪学院首页",
           "aria.nav": "主导航",
@@ -799,11 +757,10 @@
           "nav.facial": "Facial",
           "hero.badge": "PPKS Baking & Cooking Academy",
           "hero.h1": "Jadikan minat baking & cooking sebagai kerjaya",
-          "hero.sub": "Latihan kulinari profesional di Penampang, Sabah. Program 2 tahun, 9 sijil, latihan hotel, elaun RM1,500 / bulan atau lebih. SPM tidak wajib.",
+          "hero.sub": "Latihan kulinari profesional di Penampang, Sabah. Program 2 tahun, 9 sijil dan latihan hotel. SPM tidak wajib.",
           "pill.years": "Program 2 Tahun",
           "pill.certs": "9 Sijil",
           "pill.practical": "Latihan Praktikal",
-          "pill.allow": "Elaun RM1,500+/bulan",
           "pill.spm": "SPM tidak wajib",
           "why.title": "Kenapa pelajar pilih PPKS",
           "why.lead": "Akademi kerjaya di Sabah — kami tidak menulis jaminan yang tidak boleh ditepati.",
@@ -816,7 +773,7 @@
           "why.chefs": "Jurulatih berpengalaman",
           "why.chefsp": "Chef ialah Halal Certificate Holder.",
           "why.hotels": "Latihan tempat kerja",
-          "why.hotelsp": "Hotel rakan kongsi. Elaun praktikal RM1,500 / bulan atau lebih.",
+          "why.hotelsp": "Hotel rakan kongsi untuk latihan praktikal.",
           "why.pay": "Yuran boleh ansuran",
           "why.payp": "Ansuran tanpa faedah disediakan.",
           "why.sch": "Bantuan permohonan bantuan kewangan",
@@ -878,8 +835,6 @@
           "faq.a3": "9 setiap kursus: SKM Level 1–3, diploma profesional pusat, diploma, diploma lanjutan, dan sijil praktikal hotel.",
           "faq.q4": "Ada latihan praktikal?",
           "faq.a4": "Ya, penempatan tidak terhad kepada Sabah; tempat lain juga boleh.",
-          "faq.q5": "Berapa elaun?",
-          "faq.a5": "RM1,500 sebulan atau lebih.",
           "faq.q6": "Boleh bayar ansuran?",
           "faq.a6": "Ya, ansuran tanpa faedah disediakan.",
           "faq.q7": "Boleh mohon bantuan kewangan?",
@@ -890,9 +845,15 @@
           "faq.a9": "Isi borang. WhatsApp akan dibuka kepada Chef Ang. Atau tekan WhatsApp.",
           "final.title": "Sedia mulakan perjalanan kulinari anda?",
           "final.lead": "Tempah percubaan percuma seminggu dan cari program yang sesuai.",
-          "reg.title": "Daftar atau cuba 1 minggu percuma untuk kursus SKM dan diploma",
-          "reg.cert": "Daftar untuk sijil anda",
-          "reg.hobby": "Kelas hobi",
+          "reg.title": "Pendaftaran dalam talian",
+          "reg.o.trial": "Kelas percubaan percuma 1 minggu",
+          "reg.o.hobby": "Kelas hobi 1 hari",
+          "reg.o.skm2": "Kursus SKM Tahap 2 (12 bulan)",
+          "reg.o.skm3": "Kursus SKM Tahap 3 (24 bulan)",
+          "reg.o.dip": "Kursus Diploma UK (12 bulan)",
+          "reg.o.adv": "Kursus Diploma Lanjutan UK (24 bulan)",
+          "reg.o.cert": "Daftar untuk sijil anda",
+          "aria.regChoice": "Pilih pendaftaran anda",
           "reg.ic": "Nombor kad pengenalan",
           "reg.contact": "Nombor telefon",
           "reg.address": "Alamat",
@@ -901,20 +862,8 @@
           "reg.err.ic": "Masukkan nombor kad pengenalan.",
           "reg.err.contact": "Masukkan nombor telefon.",
           "reg.err.address": "Masukkan alamat anda.",
-          "reg.p": "Hantar borang dan WhatsApp dibuka kepada Chef Ang. Untuk percubaan, Chef Ang akan hubungi anda.",
           "reg.submit": "Daftar Sekarang",
           "reg.ok": "WhatsApp sedang dibuka. Jika tidak, tekan butang WhatsApp.",
-          "reg.opt.e": "Belum pasti",
-          "reg.opt.cul": "Culinary Arts",
-          "reg.opt.pat": "Patisserie",
-          "reg.opt.b": "SKM",
-          "reg.opt.a": "Kursus Chef 2 Tahun",
-          "reg.opt.c": "Kursus Perniagaan Bakery",
-          "reg.opt.hob": "Kelas Hobi",
-          "reg.opt.kid": "Kelas Kanak-kanak",
-          "reg.opt.fam": "Kelas Ibu Bapa & Anak",
-          "reg.opt.priv": "Kelas Persendirian",
-          "reg.opt.d": "Beauty / Facial",
           "loc.maps": "Arah Google Maps",
           "chat.fab": "Tanya AI"
         }
@@ -1007,27 +956,29 @@
         if (input) input.setAttribute("aria-invalid", on ? "true" : "false");
         if (err) err.hidden = !on;
       }
+      var REG_OPTIONS = {
+        trial: { course: "1-week free trial class / 一周免费试课", hi: "Hi Chef Ang, I want to book the 1-week FREE trial class at PPKS.", zh: "请安排一周免费试课。" },
+        hobby: { course: "1-day hobby class / 一天兴趣班", hi: "Hi Chef Ang, I'd like to join a 1-day hobby class at PPKS.", zh: "我想报名一天兴趣班。" },
+        skm2: { course: "12 months SKM Level 2 course / 12 个月 SKM Level 2 课程", hi: "Hi Chef Ang, I'd like to register for the 12-month SKM Level 2 course at PPKS.", zh: "我想报名 12 个月 SKM Level 2 课程。" },
+        skm3: { course: "24 months SKM Level 3 course / 24 个月 SKM Level 3 课程", hi: "Hi Chef Ang, I'd like to register for the 24-month SKM Level 3 course at PPKS.", zh: "我想报名 24 个月 SKM Level 3 课程。" },
+        dip: { course: "12 months Diploma (UK) course / 12 个月文凭（UK）课程", hi: "Hi Chef Ang, I'd like to register for the 12-month Diploma (UK) course at PPKS.", zh: "我想报名 12 个月文凭（UK）课程。" },
+        adv: { course: "24 months Advanced Diploma (UK) course / 24 个月高级文凭（UK）课程", hi: "Hi Chef Ang, I'd like to register for the 24-month Advanced Diploma (UK) course at PPKS.", zh: "我想报名 24 个月高级文凭（UK）课程。" },
+        certificate: { hi: "Hi Chef Ang, I'd like to register for my certificate at PPKS.", zh: "我想办理证书报名。" }
+      };
       function currentIntent() {
         var el = document.querySelector("input[name='intent']:checked");
-        return el ? el.value : "register";
+        return el ? el.value : "trial";
       }
       function requiredFields() {
-        if (currentIntent() === "certificate") return ["name", "ic", "phone", "address"];
-        if (currentIntent() === "hobby") return ["name", "phone"];
-        return ["name", "phone", "course"];
+        return currentIntent() === "certificate" ? ["name", "ic", "phone", "address"] : ["name", "phone"];
       }
       function errKey(id) {
         return id === "phone" && currentIntent() === "certificate" ? "reg.err.contact" : "reg.err." + id;
       }
       function updateFormMode() {
-        var intent = currentIntent();
-        var isCert = intent === "certificate";
-        /* Parents come before children in this list, so the nested course dropdown gets the final say. */
+        var isCert = currentIntent() === "certificate";
         document.querySelectorAll("#regForm [data-mode]").forEach(function (el) {
-          var mode = el.getAttribute("data-mode");
-          var show = mode === "certificate" ? isCert
-            : mode === "course-select" ? !isCert && intent !== "hobby"
-            : !isCert;
+          var show = (el.getAttribute("data-mode") === "certificate") === isCert;
           el.hidden = !show;
           el.querySelectorAll("input, select, textarea").forEach(function (input) { input.disabled = !show; });
         });
@@ -1037,7 +988,7 @@
           el.setAttribute("data-i18n", pair[1]);
           el.textContent = pack[pair[1]] || I18N.en[pair[1]];
         });
-        ["name", "ic", "phone", "address", "course"].forEach(function (id) { setFieldError(id, false); });
+        ["name", "ic", "phone", "address"].forEach(function (id) { setFieldError(id, false); });
         document.getElementById("formErrors").hidden = true;
         document.getElementById("formErrorList").innerHTML = "";
         document.getElementById("formSuccess").hidden = true;
@@ -1050,15 +1001,12 @@
       /* Registration → WhatsApp */
       document.getElementById("regForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var nameEl = document.getElementById("name");
-        var phoneEl = document.getElementById("phone");
-        var courseEl = document.getElementById("course");
-        var name = nameEl.value.trim();
-        var phone = phoneEl.value.trim();
-        var course = courseEl.value;
+        var name = document.getElementById("name").value.trim();
+        var phone = document.getElementById("phone").value.trim();
         var intake = document.getElementById("intake").value.trim();
         var message = document.getElementById("message").value.trim();
         var intent = currentIntent();
+        var opt = REG_OPTIONS[intent] || REG_OPTIONS.trial;
         var pack = packLang();
         var missing = [];
         requiredFields().forEach(function (id) {
@@ -1087,44 +1035,22 @@
         var lines;
         if (intent === "certificate") {
           lines = [
-            "Hi Chef Ang, I'd like to register for my certificate at PPKS.",
-            "我想办理证书报名。",
+            opt.hi,
+            opt.zh,
             "",
             "Name / 姓名: " + name,
             "IC number / 身份证号码: " + document.getElementById("ic").value.trim(),
             "Contact number / 联络号码: " + phone,
             "Address / 地址: " + document.getElementById("address").value.trim()
           ];
-        } else if (intent === "hobby") {
-          lines = [
-            "Hi Chef Ang, I'd like to join a hobby class at PPKS.",
-            "我想报名兴趣班。",
-            "",
-            "Name / 姓名: " + name,
-            "WhatsApp: " + phone,
-            "Course interest / 课程: Hobby Class / 兴趣班",
-            "Preferred start / 入学: " + (intake || "Not specified"),
-            "Message / 留言: " + (message || "-")
-          ];
-        } else if (intent === "trial") {
-          lines = [
-            "Hi Chef Ang, I want to book the 1-week FREE trial class at PPKS.",
-            "请安排一周免费试课。",
-            "",
-            "Name / 姓名: " + name,
-            "WhatsApp: " + phone,
-            "Course interest / 课程: " + course,
-            "Preferred start / 入学: " + (intake || "Not specified"),
-            "Message / 留言: " + (message || "-")
-          ];
         } else {
           lines = [
-            "Hi Chef Ang, I'd like to register at PPKS Baking & Cooking Academy.",
-            "我想报名 PPKS 烘焙烹饪学院。",
+            opt.hi,
+            opt.zh,
             "",
             "Name / 姓名: " + name,
             "WhatsApp: " + phone,
-            "Course interest / 课程: " + course,
+            "Course / 课程: " + opt.course,
             "Preferred start / 入学: " + (intake || "Not specified"),
             "Message / 留言: " + (message || "-")
           ];
@@ -1134,10 +1060,10 @@
         if (ok) ok.hidden = false;
       });
 
-      document.querySelectorAll("[data-intent='trial']").forEach(function (el) {
+      document.querySelectorAll("[data-intent]").forEach(function (el) {
         el.addEventListener("click", function () {
-          var trial = document.querySelector("input[name='intent'][value='trial']");
-          if (trial) { trial.checked = true; updateFormMode(); }
+          var radio = document.querySelector("input[name='intent'][value='" + el.getAttribute("data-intent") + "']");
+          if (radio) { radio.checked = true; updateFormMode(); }
         });
       });
 
@@ -1171,7 +1097,7 @@
           }
         }
       }
-      ["name", "phone", "course", "ic", "address"].forEach(function (id) {
+      ["name", "phone", "ic", "address"].forEach(function (id) {
         var el = document.getElementById(id);
         if (!el) return;
         el.addEventListener("input", refreshFormErrors);

@@ -543,8 +543,10 @@
     .form-aside p { color: var(--text-muted); font-size: 1.05rem; }
     .alt-contact { margin-top: 1.6rem; padding-top: 1.35rem; border-top: 1px solid var(--line); color: var(--text-muted); }
     .alt-contact a { color: var(--liver); font-weight: 600; }
-    .intent-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-bottom: 0.35rem; }
-    .intent-row label { display: flex; align-items: center; gap: 0.45rem; font-size: 0.92rem; color: var(--text); }
+    .intent-row { display: grid; gap: 0.65rem; margin-bottom: 0.35rem; }
+    @media (min-width: 560px) { .intent-row { grid-template-columns: 1fr 1fr; gap: 0.7rem 1.25rem; } }
+    .intent-row label { display: flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; color: var(--text); padding: 0.3rem 0; cursor: pointer; }
+    .intent-row input { width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--liver); }
     .reg-form {
       display: grid; gap: 1.1rem;
       padding: 1.6rem;

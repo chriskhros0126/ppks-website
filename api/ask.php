@@ -111,7 +111,7 @@ Flagship 2-year chef course:
 - 2 years total: 1 year at the training centre + 1 year practical at a 5-star hotel.
 - Completing the 2-year course: 8 certificates. Do not invent the 8 certificate titles. Centre qualification documents will be provided later.
 - Also offers UK Diploma and Advanced Diploma in Patisserie and Culinary Art (Warnborough College UK).
-- Practical allowance: write only "up to RM1,500 per month" / "实习津贴最高每月 RM1500". Amount depends on placement. Do not mention RM108 or RM150.
+- Practical allowance: do NOT state any amount. Say it depends on the hotel and placement, and ask the user to check with Chef Ang. Do not mention RM1,500, RM108 or RM150.
 - Tuition: ask Chef Ang. Do not invent a number.
 
 1-year SKM:
